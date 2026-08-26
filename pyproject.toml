@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gwo-ga-lstm"
+version = "0.1.0"
+description = "Binary GWO feature selection and GA-optimized LSTM for DDoS detection"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scikit-learn>=1.3",
+  "torch>=2.0",
+]
+
+[project.scripts]
+gwo-ga-lstm = "gwo_ga_lstm.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["gwo_ga_lstm*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
